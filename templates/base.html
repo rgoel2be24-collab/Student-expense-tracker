@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SmartSpend{% endblock %} | Student Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">S</span><span>smart<span class="brand-light">spend</span><small>STUDENT FINANCE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>▦</span> Overview</a>
+    <a class="nav-link {% if request.endpoint == 'transactions' %}active{% endif %}" href="{{ url_for('transactions') }}"><span>↕</span> Transactions</a>
+    <a class="nav-link" href="{{ url_for('dashboard') }}#budget-section"><span>◷</span> Budgets</a>
+    <div class="sidebar-bottom"><div class="side-note"><span class="note-icon">✦</span><b>Spend smarter.</b><p>Small habits today create better financial choices tomorrow.</p></div><div class="profile"><div class="avatar">S</div><div><b>Student Account</b><small>Personal workspace</small></div></div></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div><div class="eyebrow">PERSONAL FINANCE / STUDENT EDITION</div><div class="page-heading">{% block heading %}Overview{% endblock %}</div></div><div class="top-actions"><span class="today-pill">● &nbsp;Your finances, in focus</span><a class="export-btn" href="{{ url_for('export_csv') }}">⇩ <span>Export CSV</span></a></div></header>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+    <footer>SmartSpend <span>•</span> Built to make student money management simpler.</footer>
+  </main>
+</div>
+{% block scripts %}{% endblock %}
+</body></html>
+

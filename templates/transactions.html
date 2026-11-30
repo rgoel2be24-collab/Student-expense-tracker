@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Transactions{% endblock %}
+{% block heading %}All transactions{% endblock %}
+{% block content %}
+<section class="welcome-row"><div><h1>Your spending history<span>.</span></h1><p>Search, filter and review every recorded expense.</p></div><a class="btn btn-primary" href="{{ url_for('dashboard') }}">＋ Add transaction</a></section>
+<section class="panel transaction-table-panel">
+<form class="filter-bar" method="get"><input name="q" value="{{ q }}" placeholder="Search description or notes..."><select name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c }}" {% if category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><input type="month" name="month" value="{{ month }}"><button class="btn btn-dark">Filter</button><a class="clear-link" href="{{ url_for('transactions') }}">Clear</a></form>
+<div class="table-summary"><b>{{ rows|length }} transactions found</b><span>Total: <strong>{{ total|inr }}</strong></span></div>
+<div class="table-scroll"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>PAYMENT</th><th>AMOUNT</th><th></th></tr></thead><tbody>
+{% for row in rows %}<tr><td><b>{{ row.title }}</b>{% if row.notes %}<small class="table-note">{{ row.notes }}</small>{% endif %}</td><td><span class="category-pill">{{ row.category }}</span></td><td>{{ row.expense_date }}</td><td>{{ row.payment_method }}</td><td class="table-amount">−{{ row.amount|inr }}</td><td><form method="post" action="{{ url_for('delete_expense', expense_id=row.id) }}" onsubmit="return confirm('Delete this transaction?')"><button class="delete-btn" title="Delete transaction">⌫</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="empty-table">No matching transactions. Try changing your filters or add an expense.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
